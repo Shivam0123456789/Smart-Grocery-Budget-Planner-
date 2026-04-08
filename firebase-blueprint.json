@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user budget and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "monthlyBudget": { "type": "number" },
+        "currency": { "type": "string" }
+      },
+      "required": ["uid", "email", "monthlyBudget"]
+    },
+    "ShoppingList": {
+      "title": "Shopping List",
+      "description": "A saved shopping list",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "totalAmount", "createdAt"]
+    },
+    "SpendingHistory": {
+      "title": "Spending History",
+      "description": "Historical spending data for analytics",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "amount", "timestamp"]
+    },
+    "GroceryItem": {
+      "title": "Grocery Item",
+      "description": "A custom grocery item in user's inventory",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "unit": { "type": "string" },
+        "discount": { "type": "number" }
+      },
+      "required": ["name", "price", "category", "image", "unit"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile data"
+    },
+    "/users/{userId}/lists/{listId}": {
+      "schema": "ShoppingList",
+      "description": "User's saved shopping lists"
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": "SpendingHistory",
+      "description": "User's spending history"
+    },
+    "/users/{userId}/inventory/{itemId}": {
+      "schema": "GroceryItem",
+      "description": "User's custom grocery items"
+    }
+  }
+}

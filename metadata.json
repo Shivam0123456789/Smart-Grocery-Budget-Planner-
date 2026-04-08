@@ -1,0 +1,5 @@
+{
+  "name": "Smart Grocery Budget Planner",
+  "description": "A modern grocery budget planner with category-wise item selection, budget tracking, and spending analytics.",
+  "requestFramePermissions": []
+}
