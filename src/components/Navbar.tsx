@@ -1,7 +1,8 @@
-import { ShoppingCart, LogOut, LayoutDashboard, History, PieChart, PackageSearch } from 'lucide-react';
+import { ShoppingCart, LogOut, LayoutDashboard, History, PieChart, PackageSearch, Share2 } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
+import { toast } from 'sonner';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,6 +22,12 @@ interface NavbarProps {
 }
 
 export function Navbar({ user, onLogout, onOpenCart, cartCount, activeTab, setActiveTab }: NavbarProps) {
+  const handleShare = () => {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url);
+    toast.success('App link copied to clipboard!');
+  };
+
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-4">
@@ -76,6 +83,11 @@ export function Navbar({ user, onLogout, onOpenCart, cartCount, activeTab, setAc
         </div>
 
         <div className="flex items-center gap-4">
+          <Button variant="ghost" size="sm" className="hidden sm:flex gap-2" onClick={handleShare}>
+            <Share2 className="h-4 w-4" />
+            Share App
+          </Button>
+
           <Button variant="outline" size="icon" className="relative" onClick={onOpenCart}>
             <ShoppingCart className="h-5 w-5" />
             {cartCount > 0 && (
